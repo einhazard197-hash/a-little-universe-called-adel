@@ -486,3 +486,57 @@ footer span{color:var(--rose)}
   .spread-page .page-content p{font-size:8px}
   .photo-story-prompt{font-size:5.5px}
 }
+
+/* ===== FIX: MOBILE PHOTO GALLERY HEIGHT ===== */
+@media (max-width: 650px) {
+
+  /* Tinggi buku mengikuti isi galeri */
+  .book:has(.spread.active .photo-story-page) {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  /* Pertahankan dua halaman berdampingan */
+  .spread.active:has(.photo-story-page) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* Halaman menyesuaikan tinggi konten */
+  .spread.active:has(.photo-story-page) .spread-page {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  .photo-story-page .page-content {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Grid foto tidak lagi dipaksa memenuhi tinggi halaman */
+  .story-photo-grid {
+    flex: 0 0 auto !important;
+    grid-template-rows: auto !important;
+    align-items: start;
+  }
+
+  /* Kartu foto mengikuti panjang tulisan */
+  .story-photo {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* Tampilkan cerita foto secara utuh */
+  .photo-story-prompt {
+    overflow: visible !important;
+  }
+
+}
